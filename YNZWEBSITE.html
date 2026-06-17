@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YNZ STORE - Official</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #050b16; color: white; font-family: sans-serif; }
+        .ice-card { background: #0f172a; border: 1px solid #38bdf8; transition: 0.3s; }
+        .ice-card:hover { border-color: #fff; transform: scale(1.02); }
+        .btn-price { background: #1e293b; border: 1px solid #38bdf8; padding: 10px; border-radius: 6px; font-size: 11px; }
+        .btn-price:hover { background: #0369a1; }
+        .wa-float { position: fixed; bottom: 20px; right: 20px; z-index: 999; background: #25D366; padding: 15px; border-radius: 50%; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .banner-top { background: linear-gradient(135deg, #0f172a, #0369a1); border: 2px solid #38bdf8; }
+        .footer-logo { background: linear-gradient(135deg, #0369a1, #0f172a); border-top: 3px solid #38bdf8; }
+    </style>
+</head>
+<body class="pb-24">
+
+    <div class="banner-top p-8 text-center shadow-2xl mb-8">
+        <h1 class="text-4xl font-bold italic tracking-tighter text-white">YNZ STORE</h1>
+        <p class="text-sky-300 font-bold uppercase tracking-widest mt-2">Top Up Game Terpercaya & Proses Cepat</p>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-lg font-bold mb-3 text-sky-300 uppercase tracking-widest">Top Up Game</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+            <button onclick="showNominal('FREE FIRE')" class="ice-card p-3 rounded-lg text-sm font-bold truncate">FREE FIRE</button>
+            <button onclick="showNominal('MLBB')" class="ice-card p-3 rounded-lg text-sm font-bold truncate">MLBB</button>
+            <button onclick="showNominal('CODM')" class="ice-card p-3 rounded-lg text-sm font-bold truncate">CODM</button>
+            <button onclick="showNominal('DELTA FORCE')" class="ice-card p-3 rounded-lg text-sm font-bold truncate">DELTA FORCE</button>
+            <button onclick="showNominal('HOK')" class="ice-card p-3 rounded-lg text-sm font-bold truncate">HOK</button>
+            <button onclick="showNominal('FC MOBILE')" class="ice-card p-3 rounded-lg text-sm font-bold truncate">FC MOBILE</button>
+            <button onclick="showNominal('PUBG MOBILE')" class="ice-card p-3 rounded-lg text-sm font-bold truncate">PUBG MOBILE</button>
+        </div>
+
+        <div id="nominalSection" class="hidden p-5 rounded-xl border border-sky-500 bg-slate-900 mb-8">
+            <h3 id="gameTitle" class="text-lg font-bold text-sky-400 mb-3 truncate">Pilih Nominal</h3>
+            <input type="text" id="userId" placeholder="Masukkan ID Game Anda" class="w-full p-2 mb-3 bg-black border border-sky-400 rounded text-sm text-white">
+            <div id="priceGrid" class="grid grid-cols-2 md:grid-cols-4 gap-2"></div>
+        </div>
+
+        <h2 class="text-lg font-bold mb-3 text-emerald-400 uppercase tracking-widest">Kebutuhan Minecraft</h2>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-8">
+            <button onclick="orderMC('Minecraft Bedrock', '17k')" class="ice-card p-3 rounded-lg text-xs truncate">Bedrock 17k</button>
+            <button onclick="orderMC('Action and Stuff', '25k')" class="ice-card p-3 rounded-lg text-xs truncate">Action 25k</button>
+            <button onclick="orderMC('Furniture', '5k')" class="ice-card p-3 rounded-lg text-xs truncate">Furniture 5k</button>
+            <button onclick="orderMC('Spongebob', '15k')" class="ice-card p-3 rounded-lg text-xs truncate">Spongebob 15k</button>
+            <button onclick="orderMC('Spongebob+Biomes', '20k')" class="ice-card p-3 rounded-lg text-xs truncate">Biomes 20k</button>
+        </div>
+    </div>
+
+    <div class="footer-logo p-8 mt-10 text-center">
+        <h3 class="text-2xl font-bold text-sky-300">JASA EDIT LOGO PRO</h3>
+        <p class="text-sm text-gray-300 my-4">Desain Original | HD Quality | Revisi Sampai Puas</p>
+        <a href="https://wa.me/628216470103?text=Halo%20Admin,%20mau%20order%20Jasa%20Edit%20Logo" class="inline-block bg-sky-500 hover:bg-sky-400 px-8 py-3 rounded-full font-bold transition">ORDER SEKARANG</a>
+    </div>
+
+    <a href="https://wa.me/628216470103" class="wa-float">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+    </a>
+
+    <script>
+        const data = {
+            'FREE FIRE': [['70 DM', '11.000'], ['140 DM', '20.000'], ['355 DM', '50.000'], ['720 DM', '100.000']],
+            'MLBB': [['86 DM', '20.000'], ['172 DM', '40.000'], ['257 DM', '60.000'], ['344 DM', '80.000'], ['514 DM', '120.000']],
+            'CODM': [['80 CP', '15.000'], ['200 CP', '35.000'], ['420 CP', '70.000'], ['880 CP', '140.000']],
+            'DELTA FORCE': [['60 P', '12.000'], ['180 P', '35.000'], ['300 P', '58.000'], ['680 P', '115.000']],
+            'HOK': [['60 T', '12.000'], ['180 T', '30.000'], ['300 T', '50.000'], ['680 T', '110.000']],
+            'FC MOBILE': [['100 FC', '20.000'], ['500 FC', '95.000'], ['1000 FC', '185.000']],
+            'PUBG MOBILE': [['60 UC', '15.000'], ['180 UC', '40.000'], ['325 UC', '70.000'], ['680 UC', '135.000']]
+        };
+        function showNominal(game) {
+            const grid = document.getElementById('priceGrid');
+            grid.innerHTML = '';
+            document.getElementById('gameTitle').innerText = "Pilih Nominal - " + game;
+            document.getElementById('nominalSection').classList.remove('hidden');
+            data[game].forEach(p => {
+                grid.innerHTML += `<button onclick="sendWA('${game}', '${p[0]}', '${p[1]}')" class="btn-price">${p[0]} <br> ${p[1]}</button>`;
+            });
+        }
+        function sendWA(game, item, harga) {
+            let id = document.getElementById('userId').value || "Belum diisi";
+            window.open(`https://wa.me/628216470103?text=Bang,%20mau%20order%20${game}%20${item}%20Harga:%20${harga}%20ID:%20${id}`, '_blank');
+        }
+        function orderMC(item, harga) {
+            window.open(`https://wa.me/628216470103?text=Bang,%20mau%20order%20${item}%20Harga:%20${harga}`, '_blank');
+        }
+    </script>
+</body>
+</html>
